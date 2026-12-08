@@ -1,18 +1,22 @@
 # PDF to Kindle
 
-A Codex skill for turning illustrated PDF books into reflowable EPUBs. Body text resizes, illustrations stay near the passages they explain, and the final text is compared with the source. It runs locally. Each book gets its own layout analysis and extraction rules.
+A portable Agent Skill for turning illustrated PDF books into reflowable EPUBs. Body text resizes, illustrations stay near the passages they explain, and the final text is compared with the source. Each book gets its own layout analysis and extraction rules.
 
-## Use with Codex
+## Install in your agent
 
-Clone this repository into your personal skills directory on macOS or Linux.
+The [Agent Skills format](https://agentskills.io/specification) lets compatible tools use the same `SKILL.md` and Python helpers. From the root of your local workspace, clone this repository into the directory your agent scans.
 
-```sh
-git clone https://github.com/wstaszczyk/pdf-to-kindle.git "${CODEX_HOME:-$HOME/.codex}/skills/pdf-to-kindle"
-```
+| Agent | Project install command |
+| --- | --- |
+| [OpenAI Codex](https://developers.openai.com/api/reference/cli) | `git clone https://github.com/wstaszczyk/pdf-to-kindle.git .agents/skills/pdf-to-kindle` |
+| [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load) | `git clone https://github.com/wstaszczyk/pdf-to-kindle.git .claude/skills/pdf-to-kindle` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `git clone https://github.com/wstaszczyk/pdf-to-kindle.git .agents/skills/pdf-to-kindle` |
 
-Open a new Codex chat, attach a PDF, and ask:
+Codex and Antigravity can share one install in the same workspace. For another Agent Skills-compatible tool, use its documented skills directory. The agent needs access to the source PDF, a writable workspace, and the local command-line tools listed below.
 
-> Use $pdf-to-kindle to convert this book for my Paperwhite. Check text completeness, illustrations, navigation, and pagination at two font sizes. Give me the EPUB and the validation results.
+Open a new session in that workspace and attach the PDF or provide its local path. Use this prompt with any of the agents above.
+
+> Use the pdf-to-kindle skill to convert this PDF for my Paperwhite. Check text completeness, illustrations, navigation, and pagination at two font sizes. Give me the EPUB and the validation results.
 
 Upload the resulting EPUB through [Send to Kindle](https://www.amazon.com/sendtokindle).
 
